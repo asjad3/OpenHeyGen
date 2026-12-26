@@ -86,7 +86,8 @@ function Workspace({ state }: { state: EditorState }) {
       const target = e.target as HTMLElement; if (e.defaultPrevented || document.querySelector('dialog[open]')) return;
       const typing = target.isContentEditable || /^(TEXTAREA|SELECT)$/.test(target.tagName) || (target instanceof HTMLInputElement && !['range', 'checkbox', 'radio', 'color', 'file'].includes(target.type));
       // One history for the whole project, also while typing: the browser's own undo would miss changes made elsewhere.
-      if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 'z') { e.preventDefault(); if (e.shiftKey) state.redo(); else state.undo(); return; }
+      // Search and prompt boxes are not part of the project, so they keep the browser's undo.
+      if (!target.closest('[data-own-undo]') && (e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 'z') { e.preventDefault(); if (e.shiftKey) state.redo(); else state.undo(); return; }
       // Buttons keep the space key for pressing them, except boxes on the canvas.
       if (e.key === ' ' && !typing && !target.closest('button, a, input, label, [popover]')) { e.preventDefault(); p.toggle(); }
     };

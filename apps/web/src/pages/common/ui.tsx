@@ -18,7 +18,7 @@ export function Loading({ label = 'Loading' }: { label?: string }) {
   return <div className="pg-loading" role="status"><i aria-hidden="true" />{label}</div>;
 }
 export function SearchBox({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
-  return <label className="pg-search"><span className="sr-only">{label}</span><Search size={16} aria-hidden="true" /><input className="input" type="search" placeholder={label} value={value} onChange={(e) => onChange(e.target.value)} /></label>;
+  return <label className="pg-search"><span className="sr-only">{label}</span><Search size={16} aria-hidden="true" /><input data-own-undo className="input" type="search" placeholder={label} value={value} onChange={(e) => onChange(e.target.value)} /></label>;
 }
 export function Select({ label, value, onChange, children }: { label: string; value: string; onChange: (v: string) => void; children: ReactNode }) {
   return <label className="pg-select"><span className="sr-only">{label}</span><select className="input" value={value} onChange={(e) => onChange(e.target.value)}>{children}</select></label>;

@@ -47,6 +47,7 @@ export default function MediaPanel() {
         return;
       }
       await store.assets.remove(asset.id);
+      state.forgetPicture(asset.id);
     } catch (e) { toast(messageOf(e)); }
   };
 

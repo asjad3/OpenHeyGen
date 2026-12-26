@@ -122,6 +122,20 @@ export class EditorState {
     this.past = this.past.map((p) => apply(p)); this.future = this.future.map((p) => apply(p));
     this.commit(apply(this.snap.project, true));
   }
+  /** A picture deleted from the library is gone, so undo and redo must not bring back what showed it. */
+  forgetPicture(assetId: string): void {
+    const without = (p: Project): Project => ({ ...p, scenes: p.scenes.map((s) => ({
+      ...s, background: s.background.kind === 'image' && s.background.assetId === assetId ? { kind: 'color', color: '#f4f6fa' } : s.background,
+      elements: s.elements.filter((e) => e.type !== 'image' || e.assetId !== assetId),
+    })) });
+    // Steps that only changed this picture would now do nothing, so they go too.
+    const changes = (a: Project, b: Project) => JSON.stringify(a) !== JSON.stringify(b);
+    const current = this.snap.project;
+    this.past = this.past.map(without).filter((p, i, all) => changes(p, all[i + 1] ?? current));
+    this.future = this.future.map(without).filter((p, i, all) => changes(p, all[i - 1] ?? current));
+    this.lastKey = undefined;
+    this.set({});
+  }
   undo(): void { const p = this.past.at(-1); if (!p) return; this.past = this.past.slice(0, -1); this.future = [this.snap.project, ...this.future]; this.lastKey = undefined; this.commit(p); }
   redo(): void { const p = this.future[0]; if (!p) return; this.future = this.future.slice(1); this.past = [...this.past, this.snap.project]; this.lastKey = undefined; this.commit(p); }
 

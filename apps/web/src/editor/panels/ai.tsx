@@ -58,7 +58,7 @@ function ScriptWriter() {
         { value: 'append', label: 'New scenes' },
       ]} />
       <Field label="What should the presenter say?" help={target === 'scene' && scene.script.trim() ? 'Tip: ask to shorten, clarify or change the tone of the current scene.' : undefined}>
-        <textarea className="input" rows={3} placeholder="Explain three new product updates in plain language" value={instruction} onChange={(e) => setInstruction(e.target.value)} />
+        <textarea data-own-undo className="input" rows={3} placeholder="Explain three new product updates in plain language" value={instruction} onChange={(e) => setInstruction(e.target.value)} />
       </Field>
       <Slider label="Target length" value={seconds} min={10} max={180} step={5} format={(s) => `${s}s`} onChange={setSeconds} />
       <DataNote stage="script" />
@@ -105,7 +105,7 @@ function ImageCreator() {
         { value: 'layer', label: 'Layer' },
       ]} />
       <Field label="Describe the picture">
-        <textarea className="input" rows={3} placeholder="Soft daylight studio wall with indoor plants, clean minimal backdrop" value={prompt} onChange={(e) => setPrompt(e.target.value)} />
+        <textarea data-own-undo className="input" rows={3} placeholder="Soft daylight studio wall with indoor plants, clean minimal backdrop" value={prompt} onChange={(e) => setPrompt(e.target.value)} />
       </Field>
       <p className="small muted">Estimated cost: <b>{describeEstimate(estimate)}</b>. {estimate.note}</p>
       <DataNote stage="image" />
