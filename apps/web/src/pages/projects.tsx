@@ -24,6 +24,8 @@ export default function Projects() {
   const shown = projects?.filter((p) => p.title.toLowerCase().includes(query.trim().toLowerCase())).sort(SORTS[sort]);
 
   const remove = (p: Project) => task.run(async () => {
+    // The last clean-up must run while this project still counts as a user of any shared media.
+    await undo.settle();
     await store.projects.remove(p.id);
     undo.offer({ label: `Deleted "${p.title}"`, undo: () => store.projects.put(p), finish: () => removeUnusedAssets(store, projectAssetIds(p)) });
   });
