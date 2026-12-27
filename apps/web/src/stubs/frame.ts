@@ -19,10 +19,4 @@ export const frame = {
     needs: 'Accounts, shared storage for projects and rights per person. Projects are kept only in this browser today, so this needs a server first.',
     runs: 'account', start: 'apps/web/src/shell/sidebar.tsx', instead: { label: 'Open projects', href: '#/projects' },
   },
-  'home-attach': {
-    title: 'Add pictures and documents',
-    will: 'Files you add will be used in the video: pictures as scenes, documents as the source of the script.',
-    needs: 'A file list on the composer that saves pictures as assets and places them on scenes, and a reader for documents.',
-    runs: 'page', start: 'apps/web/src/pages/home/composer.tsx',
-  },
 } as const satisfies StubList;

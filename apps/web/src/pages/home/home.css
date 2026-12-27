@@ -64,3 +64,4 @@
   .hm-steps, .hm-steps[data-next] { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hm-steps .hm-wide { grid-column: 1 / -1; order: -1; }
   .hm-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hm-petals { opacity: .5; } .hm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hm-start { padding-top: 88px; }
 }
+.hm-files { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; } .hm-files li { display: flex; align-items: center; gap: 6px; max-width: 100%; padding: 4px 6px 4px 10px; border-radius: var(--r-pill); background: var(--surface-3); font-size: 13px; } .hm-files span { max-width: 22ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .hm-files button { display: grid; place-items: center; padding: 2px; border: 0; background: none; } .hm-note { font-size: 13px; color: var(--ink-2); }

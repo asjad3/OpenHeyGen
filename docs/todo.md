@@ -31,14 +31,6 @@ You will be able to invite others, so you can work on the same projects.
 - Needs a service with accounts
 - Start in [apps/web/src/shell/sidebar.tsx](../apps/web/src/shell/sidebar.tsx), id `invite-people`
 
-### Add pictures and documents
-
-Files you add will be used in the video: pictures as scenes, documents as the source of the script.
-
-- Needs: A file list on the composer that saves pictures as assets and places them on scenes, and a reader for documents.
-- Can run in the browser
-- Start in [apps/web/src/pages/home/composer.tsx](../apps/web/src/pages/home/composer.tsx), id `home-attach`
-
 ## Studio
 
 ### Screen recorder
