@@ -8,11 +8,11 @@ import { useStub } from '../../stubs/ui.tsx';
 import { handBrief } from '../agent/brief.ts';
 import { draftProject, openNew } from '../common/projects.ts';
 import { parseScript, titleFrom } from '../common/script-text.ts';
+import { fixedVoice } from '../voices/fixed.ts';
 import { useVoices, voiceChoice } from '../common/sources.tsx';
 import { ASPECTS } from '../common/ui.tsx';
 import { useTask } from '../common/use-task.ts';
 import { templates } from '../templates-data.ts';
-import { fixedVoice } from '../voices/fixed.ts';
 import { Pick, Row } from './pick.tsx';
 
 const STARTERS = [{ label: 'Course lesson', template: 'short-lesson' }, { label: 'Product tour', template: 'product-tour' }];
