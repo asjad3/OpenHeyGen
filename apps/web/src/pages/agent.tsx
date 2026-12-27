@@ -6,14 +6,14 @@ import { ArrowDown, ArrowRight, ArrowUp, Plus, Trash2 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { AppPage } from '../modules/frame.tsx';
 import { useApp, useCollection } from '../services.tsx';
-import { StubButton } from '../stubs/ui.tsx';
+import { ACCEPT, addToBrief, readFileText } from './agent/files.ts';
 import { forgetBrief, planScenes, waitingBrief } from './agent/brief.ts';
 import { AvatarPart, BrandPart, ModePart, SettingsPart, VoicePart, type Choices } from './agent/parts.tsx';
 import { plural } from './common/format.ts';
 import { draftProject, openNew } from './common/projects.ts';
 import { titleFrom } from './common/script-text.ts';
 import { DataNote } from './common/sources.tsx';
-import { progressText, useTask } from './common/use-task.ts';
+import { messageOf, progressText, useTask } from './common/use-task.ts';
 import './agent/agent.css';
 
 const IDEAS: Array<[string, string]> = [
@@ -33,6 +33,16 @@ export default function VideoAgent() {
   // What gets the focus once the list has changed, so that the keyboard does not lose its place.
   const next = useRef<string | null>(null);
   useEffect(() => { const e = next.current && document.getElementById(next.current); next.current = null; if (e) { e.focus({ preventScroll: true }); e.scrollIntoView({ block: 'nearest' }); } }, [plan]);
+  const picker = useRef<HTMLInputElement>(null); const [added, setAdded] = useState(''); const [fileError, setFileError] = useState('');
+  const latest = useRef(text); latest.current = text;
+  const addFile = async (file: File) => {
+    setAdded(''); setFileError('');
+    try {
+      const words = await readFileText(file);
+      const { brief, cut } = addToBrief(latest.current, words); latest.current = brief; setText(brief);
+      setAdded(`Added ${file.name} to your idea. Check it before you send.${cut ? ` It was too long: the last ${cut.toLocaleString('en')} characters were left out.` : ''}`);
+    } catch (e) { setFileError(messageOf(e)); }
+  };
   const avatar = avatars.find((a) => a.id === avatarId); const kit = kits.find((k) => k.id === kitId);
   const change = (rows: Row[], focus: string) => { next.current = focus; setPlan(rows); };
 
@@ -53,9 +63,11 @@ export default function VideoAgent() {
     <form className="ag-card" onSubmit={(e) => { e.preventDefault(); if (text.trim() && !task.busy) void make(); }}>
       <div className="ag-parts"><AvatarPart avatars={avatars} value={avatar} onChange={setAvatarId} /><VoicePart value={voice} onChange={setVoice} /><BrandPart kits={kits} value={kit} onChange={setKitId} /></div>
       <textarea aria-label="Your idea" maxLength={20_000} placeholder="What is it about, who is it for, and how long should it be?" value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); e.currentTarget.form?.requestSubmit(); } }} />
-      <div className="ag-foot"><StubButton stub="agent-files" className="ag-round ag-grey" aria-label="Add a file"><Plus size={18} aria-hidden="true" /></StubButton><SettingsPart value={choices} onChange={(patch) => setChoices((c) => ({ ...c, ...patch }))} writes={writes} />
+      <div className="ag-foot"><button type="button" className="ag-round ag-grey" aria-label="Add a text file" title="Add a text file" onClick={() => picker.current?.click()}><Plus size={18} aria-hidden="true" /></button>
+        <input ref={picker} type="file" accept={ACCEPT} hidden aria-label="Text file for the agent" onChange={(e) => { const file = e.target.files?.[0]; e.target.value = ''; if (file) void addFile(file); }} /><SettingsPart value={choices} onChange={(patch) => setChoices((c) => ({ ...c, ...patch }))} writes={writes} />
         <ModePart /><button type="submit" className="ag-round ag-send" aria-label="Make the storyboard" title="Make the storyboard" disabled={!text.trim() || task.busy}><ArrowUp size={18} aria-hidden="true" /></button></div>
     </form>
+    {added ? <p className="small muted" role="status">{added}</p> : null}{fileError ? <Notice tone="danger">{fileError}</Notice> : null}
     {task.busy ? <div className="ag-busy"><span role="status">{progressText(task.progress, 'Working on it')}</span><Button variant="quiet" onClick={task.cancel}>Cancel</Button></div> : null}
     {task.error ? <Notice tone="danger">{task.error}</Notice> : null}{task.warning ? <Notice tone="warn">{task.warning}</Notice> : null}
     {plan ? null : <div className="ag-ideas" role="group" aria-label="Ideas to start from">{IDEAS.map(([name, idea]) => <button key={name} type="button" onClick={() => { setText(idea); document.querySelector<HTMLTextAreaElement>('.ag-card textarea')?.focus(); }}>{name}</button>)}</div>}

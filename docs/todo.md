@@ -353,14 +353,6 @@ Asks what is unclear before it writes, picks a picture for each scene, and chang
 - Can run in the browser
 - Start in [apps/web/src/pages/agent.tsx](../apps/web/src/pages/agent.tsx), id `agent-chat`
 
-### Give the agent a file
-
-Lets the agent read a document, a picture or a link before it plans the video.
-
-- Needs: Readers for each file type that turn it into plain text in the browser, and a list of what has been added.
-- Can run in the browser
-- Start in [apps/web/src/pages/agent.tsx](../apps/web/src/pages/agent.tsx), id `agent-files`
-
 ### Make a clip, picture, voice or tune from words
 
 Sends your description to the model you chose and keeps the result in this browser.
