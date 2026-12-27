@@ -12,6 +12,7 @@ import { useVoices, voiceChoice } from '../common/sources.tsx';
 import { ASPECTS } from '../common/ui.tsx';
 import { useTask } from '../common/use-task.ts';
 import { templates } from '../templates-data.ts';
+import { fixedVoice } from '../voices/fixed.ts';
 import { Pick, Row } from './pick.tsx';
 
 const STARTERS = [{ label: 'Course lesson', template: 'short-lesson' }, { label: 'Product tour', template: 'product-tour' }];
@@ -22,8 +23,9 @@ export function Composer() {
   const [text, setText] = useState(''); const [mode, setMode] = useState<'script' | 'agent'>('script'); const [aspect, setAspect] = useState<Aspect>('16:9');
   const [picked, setPicked] = useState<{ avatar?: string | null; voice?: VoiceChoice | null; kit?: string | null }>({});
   const source = app.bound('voice')?.adapter.manifest.id;
-  // The voice used last, as long as it still comes from the chosen source.
-  const last = [...projects ?? []].sort((a, b) => b.updatedAt - a.updatedAt).flatMap((p) => p.scenes.map((s) => s.voice)).find((v) => v && v.providerId === source) ?? null;
+  // The voice of the avatar, or else the one used last. Either counts only while it comes from the chosen source.
+  const own = fixedVoice(picked.avatar === undefined ? avatars[0]?.id : picked.avatar);
+  const last = own && own.providerId === source ? own : [...projects ?? []].sort((a, b) => b.updatedAt - a.updatedAt).flatMap((p) => p.scenes.map((s) => s.voice)).find((v) => v && v.providerId === source) ?? null;
   const avatar = picked.avatar === null ? undefined : avatars.find((a) => a.id === picked.avatar) ?? avatars[0]; const voice = picked.voice === undefined ? last : picked.voice; const kit = kits.find((k) => k.id === picked.kit);
   const face = useAssetUrl(avatar?.photoAssetId); const empty = !text.trim(); const agent = mode === 'agent';
   const send = () => agent ? handBrief({ text: text.trim(), aspect, avatarId: avatar?.id ?? null, voice, brandKitId: kit?.id ?? null }) : void task.run(() => openNew(store, { ...draftProject({ title: titleFrom(text), aspect, scripts: parseScript(text), avatarId: avatar?.id ?? null, voice }), brandKitId: kit?.id ?? null }));

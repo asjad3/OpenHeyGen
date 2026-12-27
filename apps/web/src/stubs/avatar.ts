@@ -16,11 +16,6 @@ export const avatar = {
     needs: 'A recorder or file picker with the same consent questions, and a model on your computer that turns a clip into an avatar.',
     runs: 'runner', start: 'apps/web/src/pages/avatars/create-avatar.tsx', instead: { label: 'Use a photo', href: '#/avatars?new=1' },
   },
-  'avatar-voice': {
-    title: 'A fixed voice for each avatar', will: 'Remembers which voice belongs to an avatar and chooses it in every new scene.',
-    needs: 'A voice field on the avatar, and one place in the studio that fills it in when an avatar is chosen.',
-    runs: 'page', start: 'packages/contracts/src/project.ts',
-  },
   'voice-clone': {
     title: 'Clone a voice', will: 'Makes a voice from a short recording of yourself, or of someone who agreed.',
     needs: 'A cloning call in the voice stage of the provider contract, a local model or service that offers it, and the consent questions for voices before anything is sent.',

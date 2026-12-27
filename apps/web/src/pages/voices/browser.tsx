@@ -12,6 +12,7 @@ import { draftProject, openNew } from '../common/projects.ts';
 import { DataNote, SetupNotice, useVoices, voiceChoice } from '../common/sources.tsx';
 import { Loading, SearchBox } from '../common/ui.tsx';
 import { messageOf } from '../common/use-task.ts';
+import { AvatarVoices } from './avatar-tab.tsx';
 import { usePreview } from './preview.ts';
 import { loadLiked, saveLiked, speech, unique } from './tags.ts';
 import './voices.css';
@@ -67,7 +68,7 @@ export function VoiceBrowser({ marked, onMark }: { marked?: VoiceChoice | null; 
     <SetupNotice stage="voice" purpose="Listing voices" />
     {error ? <Notice tone="danger">{error} <a href="#/settings?stage=voice">Check AI sources</a></Notice> : null}
     {preview.error ? <Notice tone="danger">{preview.error}</Notice> : null}
-    {tab === 'avatar' ? <EmptyState icon={<UserRound />} title="No voice belongs to an avatar yet" action={<StubButton stub="avatar-voice" className="btn">Give an avatar a voice</StubButton>}>For now, choose the voice for each scene in the studio.</EmptyState>
+    {tab === 'avatar' ? <AvatarVoices voices={voices} sourceId={id} onMark={onMark} />
       : !source ? <EmptyState icon={<AudioLines />} title="No voices to show yet" action={<a className="btn btn-primary" href="#/settings?stage=voice">Set up a voice source</a>}>Voices come from a program on your computer or from a service where you have an account. Pick one, test the connection, then come back.</EmptyState>
       : loading ? <Loading label="Getting the voice list" /> : !voices ? <div><Button onClick={reload}><RefreshCw size={16} />Try again</Button></div> : !all.length ? <EmptyState icon={<AudioLines />} title="This source has no voices" action={<Button onClick={reload}><RefreshCw size={16} />Refresh list</Button>}>Add a voice at {source.adapter.manifest.name}, then refresh the list.</EmptyState> : <>
         {tab === 'library' ? <section className="vo-top"><header><div><h2>{recent.length ? 'Used before' : 'Top matches'}</h2><p>{recent.length ? 'Voices from your projects, newest first.' : 'Voices you use will be listed here first.'}</p></div>

@@ -295,14 +295,6 @@ Learns from a short recording how a person moves and speaks, so the avatar has t
 - Has to run on your own computer
 - Start in [apps/web/src/pages/avatars/create-avatar.tsx](../apps/web/src/pages/avatars/create-avatar.tsx), id `avatar-from-video`
 
-### A fixed voice for each avatar
-
-Remembers which voice belongs to an avatar and chooses it in every new scene.
-
-- Needs: A voice field on the avatar, and one place in the studio that fills it in when an avatar is chosen.
-- Can run in the browser
-- Start in [packages/contracts/src/project.ts](../packages/contracts/src/project.ts), id `avatar-voice`
-
 ### Clone a voice
 
 Makes a voice from a short recording of yourself, or of someone who agreed.

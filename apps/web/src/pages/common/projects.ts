@@ -2,10 +2,11 @@ import type { Aspect, Project, Scene, VoiceChoice } from '@openheygen/contracts'
 import { createProject, createScene, takeResolution, type StudioStore } from '@openheygen/studio-core';
 import { go } from '../../router.ts';
 import type { Settings } from '../../settings.ts';
+import { fixedVoice } from '../voices/fixed.ts';
 
 export interface Draft { title?: string; aspect?: Aspect; scripts?: string[]; avatarId?: string | null; voice?: VoiceChoice | null }
 export function draftProject({ title = 'Untitled video', aspect = '16:9', scripts = [], avatarId = null, voice = null }: Draft): Project {
-  return { ...createProject(aspect, title), scenes: (scripts.length ? scripts : ['']).map((script) => ({ ...createScene(), script, avatarId, voice })) };
+  return { ...createProject(aspect, title), scenes: (scripts.length ? scripts : ['']).map((script) => ({ ...createScene(), script, avatarId, voice: voice ?? fixedVoice(avatarId) })) };
 }
 export async function openNew(store: StudioStore, project: Project): Promise<void> {
   await store.projects.put(project);
