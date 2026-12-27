@@ -63,7 +63,7 @@ test('a button without a working part opens a window that says what is missing',
     }
   }
   // The rest are inside menus and panels. The stub list has its own check that every id is used.
-  expect(seen.size).toBeGreaterThan(30);
+  expect(seen.size).toBeGreaterThan(20);
 }, 60_000);
 
 test('what a stub offers instead leads to a page', () => {

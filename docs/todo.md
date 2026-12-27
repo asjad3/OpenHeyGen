@@ -197,14 +197,6 @@ Looks at a web page and suggests its colours, fonts and logo.
 - Has to run on your own computer
 - Start in [apps/runner/README.md](../apps/runner/README.md), id `brand-website`
 
-### Save your own template
-
-Turns a project into a template that you can start from again.
-
-- Needs: A place to store templates in studio-core, and a button in the studio that saves the open project as one.
-- Can run in the browser
-- Start in [apps/web/src/pages/templates-data.ts](../apps/web/src/pages/templates-data.ts), id `create-template`
-
 ### Use the glossary in videos
 
 Says and translates your terms the way they are written here, in every video.
