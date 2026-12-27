@@ -213,14 +213,6 @@ Says and translates your terms the way they are written here, in every video.
 - Can run in the browser
 - Start in [packages/studio-core/src/generate.ts](../packages/studio-core/src/generate.ts), id `glossary-use`
 
-### Hear a pronunciation
-
-Plays the term in a sentence with a voice you choose.
-
-- Needs: One call to the chosen voice source, with its cost shown first.
-- Can run in the browser
-- Start in [apps/web/src/pages/glossary/detail.tsx](../apps/web/src/pages/glossary/detail.tsx), id `glossary-hear`
-
 ### Glossary tour
 
 Shows a new person around the glossary in a few short steps.
